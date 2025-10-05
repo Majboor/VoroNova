@@ -6,10 +6,18 @@ Test script for nano-banana to debug the E6716 error
 import replicate
 import os
 import requests
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+# Get API token from environment
+replicate_api_token = os.getenv("REPLICATE_API_TOKEN")
+if not replicate_api_token:
+    raise ValueError("REPLICATE_API_TOKEN environment variable is required")
 
 # Set up Replicate
-REPLICATE_API_TOKEN = "r8_Upb46YpJl4dc0k5fLixZNetdvlLbEqb3i7hZR"
-os.environ["REPLICATE_API_TOKEN"] = REPLICATE_API_TOKEN
+os.environ["REPLICATE_API_TOKEN"] = replicate_api_token
 
 def test_nano_banana_simple():
     """Test nano-banana with the simplest possible input"""

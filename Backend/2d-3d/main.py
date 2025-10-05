@@ -19,6 +19,12 @@ load_dotenv()
 REPLICATE_API_TOKEN = os.getenv("REPLICATE_API_TOKEN")
 IMGBB_API_KEY = os.getenv("IMGBB_API_KEY")
 
+# Validate required environment variables
+if not REPLICATE_API_TOKEN:
+    raise ValueError("REPLICATE_API_TOKEN environment variable is required")
+if not IMGBB_API_KEY:
+    raise ValueError("IMGBB_API_KEY environment variable is required")
+
 # Set up Replicate
 os.environ["REPLICATE_API_TOKEN"] = REPLICATE_API_TOKEN
 

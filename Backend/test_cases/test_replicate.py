@@ -5,9 +5,18 @@ Test script to verify Replicate API is working
 
 import replicate
 import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+# Get API token from environment
+replicate_api_token = os.getenv("REPLICATE_API_TOKEN")
+if not replicate_api_token:
+    raise ValueError("REPLICATE_API_TOKEN environment variable is required")
 
 # Set API token
-os.environ["REPLICATE_API_TOKEN"] = "r8_Upb46YpJl4dc0k5fLixZNetdvlLbEqb3i7hZR"
+os.environ["REPLICATE_API_TOKEN"] = replicate_api_token
 
 def test_replicate():
     """Test basic Replicate functionality"""

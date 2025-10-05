@@ -13,11 +13,26 @@ import requests
 from datetime import datetime
 import subprocess
 import platform
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 class ImageEditor:
     def __init__(self):
         self.rendered_folder = "rendered"
         self.changes_folder = "changes"
+        
+        # Get API keys from environment variables
+        self.replicate_api_token = os.getenv("REPLICATE_API_TOKEN")
+        
+        # Validate required environment variables
+        if not self.replicate_api_token:
+            raise ValueError("REPLICATE_API_TOKEN environment variable is required")
+        
+        # Set up Replicate
+        os.environ["REPLICATE_API_TOKEN"] = self.replicate_api_token
+        
         self.ensure_folders_exist()
         
     def ensure_folders_exist(self):

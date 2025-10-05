@@ -5,9 +5,14 @@ Test script to verify hardcoded reference URL is being used
 
 import requests
 import json
+import os
+from dotenv import load_dotenv
 
-# API Configuration
-API_BASE_URL = "http://192.168.100.203:5001"
+# Load environment variables
+load_dotenv()
+
+# API Configuration - Update this URL to match your server
+API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:5018")
 
 def test_hardcoded_reference():
     """Test that the API uses hardcoded reference URL"""

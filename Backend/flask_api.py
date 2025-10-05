@@ -42,6 +42,12 @@ DEFAULT_REFERENCE_IMAGE = os.getenv("DEFAULT_REFERENCE_IMAGE", "test/Profile_Bla
 HARDCODED_REFERENCE_URL = os.getenv("HARDCODED_REFERENCE_URL", "https://i.ibb.co/Ld56CP6L/86960c9405b4.jpg")
 DATASET_FOLDER = os.getenv("DATASET_FOLDER", "dataset")
 
+# Validate required environment variables
+if not REPLICATE_API_TOKEN:
+    raise ValueError("REPLICATE_API_TOKEN environment variable is required")
+if not IMGBB_API_KEY:
+    raise ValueError("IMGBB_API_KEY environment variable is required")
+
 class FloorPlanAPI:
     def __init__(self):
         self.ensure_folders_exist()

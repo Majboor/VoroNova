@@ -14,14 +14,27 @@ from datetime import datetime
 import subprocess
 import platform
 import base64
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 class FloorPlanEditor:
     def __init__(self):
         self.rendered_folder = "rendered"
         self.changes_folder = "changes"
         self.test_folder = "test"
-        self.replicate_api_token = "r8_Upb46YpJl4dc0k5fLixZNetdvlLbEqb3i7hZR"
-        self.imgbb_api_key = "afb431ee0b1758403270b069a605be1b"
+        
+        # Get API keys from environment variables
+        self.replicate_api_token = os.getenv("REPLICATE_API_TOKEN")
+        self.imgbb_api_key = os.getenv("IMGBB_API_KEY")
+        
+        # Validate required environment variables
+        if not self.replicate_api_token:
+            raise ValueError("REPLICATE_API_TOKEN environment variable is required")
+        if not self.imgbb_api_key:
+            raise ValueError("IMGBB_API_KEY environment variable is required")
+        
         self.original_reference_image = None  # Store original reference image
         self.original_reference_url = None    # Store uploaded reference URL
         self.original_zone = None             # Store original zone type
